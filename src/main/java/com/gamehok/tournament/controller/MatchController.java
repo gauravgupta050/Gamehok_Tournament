@@ -12,6 +12,7 @@ public class MatchController {
 
     private final MatchService matchService;
 
+    // creating new match
     @PostMapping("/{id}/result")
     public Match result(@PathVariable Long id, @RequestParam Long winnerId) {
         return matchService.submitResult(id, winnerId);

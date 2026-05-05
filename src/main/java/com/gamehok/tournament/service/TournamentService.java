@@ -15,6 +15,7 @@ public class TournamentService {
     private final TeamRepository teamRepository;
     private final MatchRepository matchRepository;
 
+    // new tournament
     public Tournament createTournament(String name, String format) {
         Tournament t = new Tournament();
         t.setName(name);
@@ -23,6 +24,7 @@ public class TournamentService {
         return tournamentRepository.save(t);
     }
 
+    // making matches according to brackets
     public List<Match> generateBracket(Long tournamentId, List<Long> teamIds) {
         List<Team> teams = teamRepository.findByIdIn(teamIds);
         Collections.shuffle(teams);

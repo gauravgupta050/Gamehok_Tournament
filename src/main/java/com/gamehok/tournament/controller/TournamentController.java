@@ -15,11 +15,15 @@ public class TournamentController {
 
     private final TournamentService tournamentService;
 
+
+    // creating new Tournament
     @PostMapping
     public Tournament create(@RequestParam String name, @RequestParam String format) {
         return tournamentService.createTournament(name, format);
     }
 
+
+    //fetch all tournament
     @PostMapping("/{id}/bracket")
     public List<Match> generate(@PathVariable Long id, @RequestBody List<Long> teamIds) {
         return tournamentService.generateBracket(id, teamIds);

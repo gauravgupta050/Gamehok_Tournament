@@ -11,6 +11,8 @@ public class MatchService {
 
     private final MatchRepository matchRepository;
 
+
+
     public Match submitResult(Long matchId, Long winnerId) {
         Match match = matchRepository.findById(matchId).orElseThrow();
         match.setWinnerId(winnerId);
